@@ -17,8 +17,22 @@ await url.create({
 
 
 return res.json({id:shortId});
+
 }
+async function handleGetAnalytics(req,res) {
+    const shortId=re.param.shortId;
+    const result=await url.findOne({shortId});
+    return res.json({
+        totalClicks:result.visitHistory.length,
+        analytics:result.visitHistory,
+
+    });
+    
+}
+
+
 
 module.exports={
     handlegenerateNewShortURL,
+    handleGetAnalytics,
 }
